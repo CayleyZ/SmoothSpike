@@ -1,0 +1,42 @@
+wandb: WARNING Config item 'task_name' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'max_length' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'model_name_or_path' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'pretrained_checkpoint' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'per_device_train_batch_size' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'per_device_eval_batch_size' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'learning_rate' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'weight_decay' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'num_train_epochs' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'gradient_accumulation_steps' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'lr_scheduler_type' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'num_warmup_steps' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'seed' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'report_to' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'T' was locked by 'sweep' (ignored update).
+01/17/2026 19:15:02 - INFO - __main__ - ***** Running training *****
+01/17/2026 19:15:02 - INFO - __main__ -   Num examples = 2490
+01/17/2026 19:15:02 - INFO - __main__ -   Num Epochs = 20
+01/17/2026 19:15:02 - INFO - __main__ -   Instantaneous batch size per device = 32
+01/17/2026 19:15:02 - INFO - __main__ -   Total train batch size (w. parallel, distributed & accumulation) = 32
+01/17/2026 19:15:02 - INFO - __main__ -   Gradient Accumulation steps = 1
+01/17/2026 19:15:02 - INFO - __main__ -   Total optimization steps = 1560
+  5%|▌         | 78/1560 [00:16<04:43,  5.23it/s]01/17/2026 19:15:19 - INFO - __main__ - epoch 0: {'accuracy': 0.516245487364621}
+ 10%|█         | 156/1560 [00:32<04:31,  5.16it/s]01/17/2026 19:15:35 - INFO - __main__ - epoch 1: {'accuracy': 0.5090252707581228}
+ 15%|█▌        | 234/1560 [00:49<04:16,  5.16it/s]01/17/2026 19:15:52 - INFO - __main__ - epoch 2: {'accuracy': 0.5595667870036101}
+ 20%|██        | 312/1560 [01:05<04:01,  5.17it/s]01/17/2026 19:16:08 - INFO - __main__ - epoch 3: {'accuracy': 0.51985559566787}
+ 25%|██▌       | 390/1560 [01:21<03:46,  5.17it/s]01/17/2026 19:16:24 - INFO - __main__ - epoch 4: {'accuracy': 0.5415162454873647}
+ 30%|███       | 468/1560 [01:38<03:31,  5.16it/s]01/17/2026 19:16:40 - INFO - __main__ - epoch 5: {'accuracy': 0.5631768953068592}
+ 35%|███▌      | 546/1560 [01:54<03:16,  5.16it/s]01/17/2026 19:16:57 - INFO - __main__ - epoch 6: {'accuracy': 0.5306859205776173}
+ 40%|████      | 624/1560 [02:10<02:59,  5.20it/s]01/17/2026 19:17:13 - INFO - __main__ - epoch 7: {'accuracy': 0.5451263537906137}
+ 45%|████▌     | 702/1560 [02:27<02:44,  5.20it/s]01/17/2026 19:17:29 - INFO - __main__ - epoch 8: {'accuracy': 0.5523465703971119}
+ 50%|█████     | 780/1560 [02:43<02:30,  5.18it/s]01/17/2026 19:17:46 - INFO - __main__ - epoch 9: {'accuracy': 0.5415162454873647}
+ 55%|█████▌    | 858/1560 [02:59<02:15,  5.19it/s]01/17/2026 19:18:02 - INFO - __main__ - epoch 10: {'accuracy': 0.5523465703971119}
+ 60%|██████    | 936/1560 [03:15<02:00,  5.17it/s]01/17/2026 19:18:18 - INFO - __main__ - epoch 11: {'accuracy': 0.5487364620938628}
+ 65%|██████▌   | 1014/1560 [03:32<01:45,  5.20it/s]01/17/2026 19:18:34 - INFO - __main__ - epoch 12: {'accuracy': 0.5595667870036101}
+ 70%|███████   | 1092/1560 [03:48<01:32,  5.04it/s]01/17/2026 19:18:51 - INFO - __main__ - epoch 13: {'accuracy': 0.5776173285198556}
+ 75%|███████▌  | 1170/1560 [04:04<01:15,  5.17it/s]01/17/2026 19:19:07 - INFO - __main__ - epoch 14: {'accuracy': 0.5703971119133574}
+ 80%|████████  | 1248/1560 [04:21<01:00,  5.19it/s]01/17/2026 19:19:23 - INFO - __main__ - epoch 15: {'accuracy': 0.5667870036101083}
+ 85%|████████▌ | 1326/1560 [04:37<00:44,  5.20it/s]01/17/2026 19:19:40 - INFO - __main__ - epoch 16: {'accuracy': 0.5848375451263538}
+ 90%|█████████ | 1404/1560 [04:53<00:30,  5.15it/s]01/17/2026 19:19:56 - INFO - __main__ - epoch 17: {'accuracy': 0.5595667870036101}
+ 95%|█████████▌| 1482/1560 [05:10<00:15,  5.17it/s]01/17/2026 19:20:12 - INFO - __main__ - epoch 18: {'accuracy': 0.5487364620938628}
+100%|██████████| 1560/1560 [05:26<00:00,  5.22it/s]01/17/2026 19:20:29 - INFO - __main__ - epoch 19: {'accuracy': 0.5595667870036101}

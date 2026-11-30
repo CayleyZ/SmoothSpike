@@ -1,0 +1,42 @@
+wandb: WARNING Config item 'task_name' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'max_length' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'model_name_or_path' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'pretrained_checkpoint' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'per_device_train_batch_size' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'per_device_eval_batch_size' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'learning_rate' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'weight_decay' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'num_train_epochs' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'gradient_accumulation_steps' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'lr_scheduler_type' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'num_warmup_steps' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'seed' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'report_to' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'T' was locked by 'sweep' (ignored update).
+01/16/2026 15:19:08 - INFO - __main__ - ***** Running training *****
+01/16/2026 15:19:08 - INFO - __main__ -   Num examples = 3668
+01/16/2026 15:19:08 - INFO - __main__ -   Num Epochs = 20
+01/16/2026 15:19:08 - INFO - __main__ -   Instantaneous batch size per device = 32
+01/16/2026 15:19:08 - INFO - __main__ -   Total train batch size (w. parallel, distributed & accumulation) = 32
+01/16/2026 15:19:08 - INFO - __main__ -   Gradient Accumulation steps = 1
+01/16/2026 15:19:08 - INFO - __main__ -   Total optimization steps = 2300
+  5%|▌         | 115/2300 [00:21<06:34,  5.54it/s]01/16/2026 15:19:31 - INFO - __main__ - epoch 0: {'accuracy': 0.696078431372549, 'f1': 0.8068535825545171}
+ 10%|█         | 230/2300 [00:44<06:29,  5.31it/s]01/16/2026 15:19:53 - INFO - __main__ - epoch 1: {'accuracy': 0.7205882352941176, 'f1': 0.819047619047619}
+ 15%|█▌        | 345/2300 [01:06<05:54,  5.51it/s]01/16/2026 15:20:15 - INFO - __main__ - epoch 2: {'accuracy': 0.7475490196078431, 'f1': 0.8377952755905512}
+ 20%|██        | 460/2300 [01:28<05:34,  5.50it/s]01/16/2026 15:20:37 - INFO - __main__ - epoch 3: {'accuracy': 0.7598039215686274, 'f1': 0.848297213622291}
+ 25%|██▌       | 575/2300 [01:50<05:09,  5.57it/s]01/16/2026 15:20:59 - INFO - __main__ - epoch 4: {'accuracy': 0.7303921568627451, 'f1': 0.8166666666666667}
+ 30%|███       | 690/2300 [02:13<04:59,  5.38it/s]01/16/2026 15:21:21 - INFO - __main__ - epoch 5: {'accuracy': 0.7254901960784313, 'f1': 0.8238993710691824}
+ 35%|███▌      | 805/2300 [02:35<04:39,  5.35it/s]01/16/2026 15:21:44 - INFO - __main__ - epoch 6: {'accuracy': 0.7598039215686274, 'f1': 0.8419354838709678}
+ 40%|████      | 920/2300 [02:57<04:54,  4.68it/s]01/16/2026 15:22:06 - INFO - __main__ - epoch 7: {'accuracy': 0.7377450980392157, 'f1': 0.8243021346469622}
+ 45%|████▌     | 1035/2300 [03:19<03:48,  5.52it/s]01/16/2026 15:22:28 - INFO - __main__ - epoch 8: {'accuracy': 0.7156862745098039, 'f1': 0.7943262411347518}
+ 50%|█████     | 1150/2300 [03:41<03:29,  5.49it/s]01/16/2026 15:22:50 - INFO - __main__ - epoch 9: {'accuracy': 0.7401960784313726, 'f1': 0.827922077922078}
+ 55%|█████▌    | 1265/2300 [04:03<03:08,  5.49it/s]01/16/2026 15:23:12 - INFO - __main__ - epoch 10: {'accuracy': 0.7426470588235294, 'f1': 0.8298217179902755}
+ 60%|██████    | 1380/2300 [04:26<02:52,  5.33it/s]01/16/2026 15:23:35 - INFO - __main__ - epoch 11: {'accuracy': 0.7328431372549019, 'f1': 0.8256}
+ 65%|██████▌   | 1495/2300 [04:48<02:25,  5.55it/s]01/16/2026 15:23:57 - INFO - __main__ - epoch 12: {'accuracy': 0.7622549019607843, 'f1': 0.8443017656500802}
+ 70%|███████   | 1610/2300 [05:10<02:07,  5.42it/s]01/16/2026 15:24:19 - INFO - __main__ - epoch 13: {'accuracy': 0.7377450980392157, 'f1': 0.8231404958677687}
+ 75%|███████▌  | 1725/2300 [05:32<01:46,  5.39it/s]01/16/2026 15:24:41 - INFO - __main__ - epoch 14: {'accuracy': 0.7573529411764706, 'f1': 0.841091492776886}
+ 80%|████████  | 1840/2300 [05:54<01:22,  5.55it/s]01/16/2026 15:25:03 - INFO - __main__ - epoch 15: {'accuracy': 0.7450980392156863, 'f1': 0.8272425249169435}
+ 85%|████████▌ | 1955/2300 [06:16<01:03,  5.42it/s]01/16/2026 15:25:25 - INFO - __main__ - epoch 16: {'accuracy': 0.7352941176470589, 'f1': 0.8223684210526316}
+ 90%|█████████ | 2070/2300 [06:38<00:42,  5.46it/s]01/16/2026 15:25:47 - INFO - __main__ - epoch 17: {'accuracy': 0.7181372549019608, 'f1': 0.8130081300813008}
+ 95%|█████████▌| 2185/2300 [07:01<00:21,  5.43it/s]01/16/2026 15:26:09 - INFO - __main__ - epoch 18: {'accuracy': 0.7401960784313726, 'f1': 0.8267973856209151}
+100%|██████████| 2300/2300 [07:23<00:00,  5.40it/s]01/16/2026 15:26:32 - INFO - __main__ - epoch 19: {'accuracy': 0.7450980392156863, 'f1': 0.8289473684210527}

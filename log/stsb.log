@@ -1,0 +1,42 @@
+wandb: WARNING Config item 'task_name' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'max_length' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'model_name_or_path' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'pretrained_checkpoint' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'per_device_train_batch_size' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'per_device_eval_batch_size' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'learning_rate' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'weight_decay' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'num_train_epochs' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'gradient_accumulation_steps' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'lr_scheduler_type' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'num_warmup_steps' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'seed' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'report_to' was locked by 'sweep' (ignored update).
+wandb: WARNING Config item 'T' was locked by 'sweep' (ignored update).
+01/17/2026 21:00:25 - INFO - __main__ - ***** Running training *****
+01/17/2026 21:00:25 - INFO - __main__ -   Num examples = 5749
+01/17/2026 21:00:25 - INFO - __main__ -   Num Epochs = 20
+01/17/2026 21:00:25 - INFO - __main__ -   Instantaneous batch size per device = 32
+01/17/2026 21:00:25 - INFO - __main__ -   Total train batch size (w. parallel, distributed & accumulation) = 32
+01/17/2026 21:00:25 - INFO - __main__ -   Gradient Accumulation steps = 1
+01/17/2026 21:00:25 - INFO - __main__ -   Total optimization steps = 3600
+  5%|▌         | 180/3600 [00:33<10:51,  5.25it/s]01/17/2026 21:01:03 - INFO - __main__ - epoch 0: {'pearson': 0.03763810730379245, 'spearmanr': 0.03825451212539202}
+ 10%|█         | 360/3600 [01:12<10:13,  5.28it/s]01/17/2026 21:01:40 - INFO - __main__ - epoch 1: {'pearson': 0.5332333893507547, 'spearmanr': 0.5440278553828954}
+ 15%|█▌        | 540/3600 [01:50<09:57,  5.12it/s]01/17/2026 21:02:18 - INFO - __main__ - epoch 2: {'pearson': 0.7177339067833025, 'spearmanr': 0.7409242081700015}
+ 20%|██        | 720/3600 [02:28<09:27,  5.08it/s]01/17/2026 21:02:56 - INFO - __main__ - epoch 3: {'pearson': 0.7641111852977345, 'spearmanr': 0.766991905851729}
+ 25%|██▌       | 900/3600 [03:06<08:43,  5.16it/s]01/17/2026 21:03:34 - INFO - __main__ - epoch 4: {'pearson': 0.7689589660054567, 'spearmanr': 0.772684101945733}
+ 30%|███       | 1080/3600 [03:43<08:11,  5.13it/s]01/17/2026 21:04:12 - INFO - __main__ - epoch 5: {'pearson': 0.7589264784753303, 'spearmanr': 0.7660673589511661}
+ 35%|███▌      | 1260/3600 [04:22<07:26,  5.25it/s]01/17/2026 21:04:50 - INFO - __main__ - epoch 6: {'pearson': 0.7829754582952069, 'spearmanr': 0.7817747470012394}
+ 40%|████      | 1440/3600 [05:00<06:54,  5.21it/s]01/17/2026 21:05:28 - INFO - __main__ - epoch 7: {'pearson': 0.7765142836832122, 'spearmanr': 0.7774453917041861}
+ 45%|████▌     | 1620/3600 [05:38<06:34,  5.02it/s]01/17/2026 21:06:06 - INFO - __main__ - epoch 8: {'pearson': 0.7804638860675226, 'spearmanr': 0.7823017099978857}
+ 50%|█████     | 1800/3600 [06:16<05:44,  5.23it/s]01/17/2026 21:06:44 - INFO - __main__ - epoch 9: {'pearson': 0.7731958848646147, 'spearmanr': 0.7743630835299701}
+ 55%|█████▌    | 1980/3600 [06:54<05:16,  5.11it/s]01/17/2026 21:07:22 - INFO - __main__ - epoch 10: {'pearson': 0.782416188544866, 'spearmanr': 0.7834633253739117}
+ 60%|██████    | 2160/3600 [07:32<04:28,  5.36it/s]01/17/2026 21:08:00 - INFO - __main__ - epoch 11: {'pearson': 0.7730169857929339, 'spearmanr': 0.7731138620284099}
+ 65%|██████▌   | 2340/3600 [08:09<03:55,  5.36it/s]01/17/2026 21:08:38 - INFO - __main__ - epoch 12: {'pearson': 0.7769980169367379, 'spearmanr': 0.7803072299755597}
+ 70%|███████   | 2520/3600 [08:47<03:20,  5.38it/s]01/17/2026 21:09:15 - INFO - __main__ - epoch 13: {'pearson': 0.7919469803775211, 'spearmanr': 0.7934508280023853}
+ 75%|███████▌  | 2700/3600 [09:24<02:48,  5.33it/s]01/17/2026 21:09:52 - INFO - __main__ - epoch 14: {'pearson': 0.7818764140802216, 'spearmanr': 0.7844308164475187}
+ 80%|████████  | 2880/3600 [10:01<02:16,  5.27it/s]01/17/2026 21:10:29 - INFO - __main__ - epoch 15: {'pearson': 0.7804669232010754, 'spearmanr': 0.7822812900549861}
+ 85%|████████▌ | 3060/3600 [10:38<01:47,  5.05it/s]01/17/2026 21:11:07 - INFO - __main__ - epoch 16: {'pearson': 0.7821591283195188, 'spearmanr': 0.7844923912230533}
+ 90%|█████████ | 3240/3600 [11:15<01:07,  5.34it/s]01/17/2026 21:11:43 - INFO - __main__ - epoch 17: {'pearson': 0.7869401627846059, 'spearmanr': 0.7864667733667587}
+ 95%|█████████▌| 3420/3600 [11:52<00:34,  5.20it/s]01/17/2026 21:12:20 - INFO - __main__ - epoch 18: {'pearson': 0.7830407876466181, 'spearmanr': 0.7851385411345861}
+100%|██████████| 3600/3600 [12:30<00:00,  5.37it/s]01/17/2026 21:12:58 - INFO - __main__ - epoch 19: {'pearson': 0.7878292790294245, 'spearmanr': 0.789953332709273}

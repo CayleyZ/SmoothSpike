@@ -3,6 +3,7 @@ __pycache__/
 wandb/
 outputs/
 *.log
+!log/*.log
 snn_rot_new3_110M/
 snn_rot_new3_110M_fused/
 *.safetensors

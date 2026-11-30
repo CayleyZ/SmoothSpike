@@ -118,24 +118,35 @@ The local directory should contain `model.safetensors`, `config.json`, `tokenize
 
 ### Finetuning on GLUE
 
-The script downloads the selected task through `load_dataset("nyu-mll/glue", task_name)`. For example, finetune on SST-2:
+Run all eight GLUE finetuning experiments for **Spikingformer + SmoothSpike (`T=4`)** sequentially on a single GPU with the one-click script [finetune_glue.sh](finetune_glue.sh):
 
 ```bash
-python finetune_spiking_rot.py \
-  --task_name sst2 \
-  --model_name_or_path tokenizer_files \
-  --pretrained_checkpoint checkpoints/smoothspike-bert-base \
-  --T 4 \
-  --per_device_train_batch_size 32 \
-  --per_device_eval_batch_size 32 \
-  --learning_rate 2e-5 \
-  --num_train_epochs 3 \
-  --output_dir outputs/sst2
+bash finetune_glue.sh
 ```
 
-Use `--pretrained_checkpoint` to select the custom SmoothSpike model loader. `--model_name_or_path tokenizer_files` supplies its configuration and tokenizer; the classification head is initialized for the selected task.
+To run a subset of tasks or override the GPU index / checkpoint path:
 
-The paper's eight tasks are `mnli`, `qqp`, `qnli`, `sst2`, `cola`, `stsb`, `mrpc`, and `rte`. This command is a usage example; paper reproduction also requires the task-specific settings in the appendix. The current script logs classification accuracy and STS-B mean squared error. To compare CoLA, STS-B, and other multi-metric tasks with the paper, use the corresponding GLUE metrics.
+```bash
+CUDA_VISIBLE_DEVICES=0 PRETRAINED_CHECKPOINT=checkpoints/smoothspike-bert-base \
+  bash finetune_glue.sh cola mrpc
+```
+
+The script invokes `finetune_spiking_rot.py` (which downloads datasets via `load_dataset("nyu-mll/glue", task_name)`) using `--model_name_or_path tokenizer_files` for the configuration/tokenizer and `--pretrained_checkpoint checkpoints/smoothspike-bert-base` for the unfused weights, saving outputs and per-task logs under `outputs/glue/`.
+
+All eight runs share `T=4`, `max_length=128` (dynamic padding), `per_device_train_batch_size=32`, `gradient_accumulation_steps=1`, AdamW (FP32), and `seed=42`, with task-specific hyperparameters:
+
+| Task | Epochs | Eval BS | Learning Rate | Weight Decay | LR Scheduler | Warmup Steps |
+| :--- | :---: | :---: | :--- | :--- | :--- | :---: |
+| `mnli` | 5 | 8 | `2e-5` | `0.01` | `linear` | 0 |
+| `qqp` | 5 | 8 | `2e-5` | `0.01` | `linear` | 0 |
+| `qnli` | 10 | 8 | `2e-5` | `0.01` | `linear` | 0 |
+| `sst2` | 10 | 8 | `2e-5` | `0.01` | `linear` | 0 |
+| `cola` | 20 | 32 | `1.525885651285366e-5` | `0.0049297107744288625` | `cosine_with_restarts` | 213 |
+| `stsb` | 20 | 32 | `5.3109158539780434e-5` | `0.0042442539229625474` | `linear` | 359 |
+| `mrpc` | 20 | 32 | `6.630731873594795e-5` | `0.006020289041453321` | `linear` | 68 |
+| `rte` | 20 | 32 | `5.973813391835012e-5` | `0.010614667504214576` | `linear` | 43 |
+
+Reference training logs for the four hyperparameter-tuned tasks (`cola`, `mrpc`, `rte`, `stsb`) are provided in [log/](log/). The current `finetune_spiking_rot.py` logs classification accuracy and STS-B mean squared error; to compare CoLA, STS-B, and other multi-metric tasks with the paper, use the corresponding GLUE metrics.
 
 ### Weight Fusion
 
@@ -312,8 +323,10 @@ Here `--model_name_or_path` supplies the BERT configuration and tokenizer; the s
 | [convertor.py](convertor.py) | Weight fusion and conversion report generation. |
 | [spiking_pretrain_rot.py](spiking_pretrain_rot.py) | Masked-language-model pretraining. |
 | [finetune_spiking_rot.py](finetune_spiking_rot.py) | GLUE task finetuning with the custom checkpoint loader. |
+| [finetune_glue.sh](finetune_glue.sh) | One-click single-GPU script to run all 8 GLUE finetuning tasks sequentially with optimal hyperparameters. |
 | [hadamard_utils.py](hadamard_utils.py), [utils.py](utils.py) | Hadamard transforms and model utilities. |
 | [tokenizer_files/](tokenizer_files/) | Bundled BERT configuration and tokenizer files. |
+| [log/](log/) | Reference GLUE finetuning logs (`cola`, `mrpc`, `rte`, `stsb`). |
 | [assets/](assets/) | ICML 2026 poster PDF and README preview. |
 
 Downloaded weights live in `checkpoints/smoothspike-bert-base/`; fused weights are generated in `checkpoints/smoothspike-bert-base-fused/`.
