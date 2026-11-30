@@ -133,21 +133,6 @@ CUDA_VISIBLE_DEVICES=0 PRETRAINED_CHECKPOINT=checkpoints/smoothspike-bert-base \
 
 The script invokes `finetune_spiking_rot.py` (which downloads datasets via `load_dataset("nyu-mll/glue", task_name)`) using `--model_name_or_path tokenizer_files` for the configuration/tokenizer and `--pretrained_checkpoint checkpoints/smoothspike-bert-base` for the unfused weights, saving outputs and per-task logs under `outputs/glue/`.
 
-All eight runs share `T=4`, `max_length=128` (dynamic padding), `per_device_train_batch_size=32`, `gradient_accumulation_steps=1`, AdamW (FP32), and `seed=42`, with task-specific hyperparameters:
-
-| Task | Epochs | Eval BS | Learning Rate | Weight Decay | LR Scheduler | Warmup Steps |
-| :--- | :---: | :---: | :--- | :--- | :--- | :---: |
-| `mnli` | 5 | 8 | `2e-5` | `0.01` | `linear` | 0 |
-| `qqp` | 5 | 8 | `2e-5` | `0.01` | `linear` | 0 |
-| `qnli` | 10 | 8 | `2e-5` | `0.01` | `linear` | 0 |
-| `sst2` | 10 | 8 | `2e-5` | `0.01` | `linear` | 0 |
-| `cola` | 20 | 32 | `1.525885651285366e-5` | `0.0049297107744288625` | `cosine_with_restarts` | 213 |
-| `stsb` | 20 | 32 | `5.3109158539780434e-5` | `0.0042442539229625474` | `linear` | 359 |
-| `mrpc` | 20 | 32 | `6.630731873594795e-5` | `0.006020289041453321` | `linear` | 68 |
-| `rte` | 20 | 32 | `5.973813391835012e-5` | `0.010614667504214576` | `linear` | 43 |
-
-Reference training logs for the four hyperparameter-tuned tasks (`cola`, `mrpc`, `rte`, `stsb`) are provided in [log/](log/). The current `finetune_spiking_rot.py` logs classification accuracy and STS-B mean squared error; to compare CoLA, STS-B, and other multi-metric tasks with the paper, use the corresponding GLUE metrics.
-
 ### Weight Fusion
 
 Generate a fused checkpoint for inference:
